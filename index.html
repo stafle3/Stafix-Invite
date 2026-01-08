@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StafixCZ - Invite</title>
+    <style>
+        /* OPRAVENÁ ČÁST PRO CENTROVÁNÍ */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505; /* Temná černá */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* Klíčové vlastnosti pro centrování */
+            display: flex;
+            justify-content: center; /* Horizontální střed (zde byla chyba) */
+            align-items: center;     /* Vertikální střed */
+            height: 100vh;           /* Výška přes celou obrazovku */
+            width: 100%;             /* Šířka přes celou obrazovku */
+            
+            color: white;
+            overflow: hidden; /* Zabrání posuvníkům */
+        }
+
+        /* Pozadí s mlhou */
+        .background-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(85,255,0,0.15) 0%, rgba(0,0,0,1) 60%);
+            z-index: 0;
+            pointer-events: none; /* Aby pozadí neblokovalo klikání */
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.85); /* Trochu tmavší pozadí karty */
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(85, 255, 0, 0.2); /* Vylepšený stín */
+            backdrop-filter: blur(10px); /* Větší rozostření pozadí pod kartou */
+            
+            /* Zajištění, že karta nebude moc široká na velkých, ani moc úzká na malých displejích */
+            width: 90%;
+            max-width: 400px;
+            /* Pro jistotu margin auto, i když flexbox to drží */
+            margin: auto; 
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(85, 255, 0, 0.6)); /* Silnější záře kolem loga */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(85, 255, 0, 0.7);
+        }
+
+        p {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%; /* Tlačítka přes celou šířku karty */
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Twitch Button */
+        .btn-twitch {
+            background-color: #6441a5;
+            border: 2px solid #6441a5;
+        }
+        .btn-twitch:hover {
+            background-color: #7d5bbe;
+            box-shadow: 0 0 20px rgba(100, 65, 165, 0.8);
+            transform: translateY(-3px);
+        }
+
+        /* Kick Button */
+        .btn-kick {
+            background-color: #53fc18;
+            color: black;
+            border: 2px solid #53fc18;
+        }
+        .btn-kick:hover {
+            background-color: #6eff3b;
+            box-shadow: 0 0 20px rgba(83, 252, 24, 0.8);
+            transform: translateY(-3px);
+        }
+
+        /* Animace plavání loga */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="card">
+        <div class="logo-container">
+            <img src="logo.png" alt="StafixCZ Logo" class="logo-img">
+        </div>
+        
+        <h1>StafixCZ</h1>
+        <p>Sleduj epické momenty živě!</p>
+
+        <div class="buttons">
+            <a href="https://kick.com/StafixCZ" class="btn btn-kick" target="_blank">
+                Sleduj na KICK
+            </a>
+            <a href="https://twitch.tv/StafixCZ" class="btn btn-twitch" target="_blank">
+                Sleduj na TWITCH
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
